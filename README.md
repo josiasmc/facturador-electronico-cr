@@ -321,7 +321,7 @@ composer test
 ## Seguridad
 
 Si descubre problemas relacionados a la seguridad, por favor
-envíe un correo electrónico a josias@solucionesinduso.com.
+envíe un correo electrónico a josias@induso.cr.
 
 ## Créditos
 

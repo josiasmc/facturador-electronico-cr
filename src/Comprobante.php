@@ -4,7 +4,7 @@
  * Interfaz para procesar los comprobantes electronicos
  *
  * @package   Contica\Facturacion
- * @author    Josias Martin <josias@solucionesinduso.com>
+ * @author    Josias Martin <josias@induso.cr>
  * @copyright 2026 Josias Martin
  * @license   https://opensource.org/licenses/MIT MIT
  * @link      https://github.com/josiasmc/facturador-electronico-cr
@@ -1058,6 +1058,12 @@ class Comprobante
         $f_keyValue = function (\Sabre\Xml\Reader $reader) use ($ns) {
             return \Sabre\Xml\Deserializer\keyValue($reader, $ns);
         };
+        $f_resumenFactura = function (\Sabre\Xml\Reader $reader) use ($ns) {
+            return XmlReader::keyValueRepeated($reader, $ns, [
+                "TotalDesgloseImpuesto",
+                "MedioPago",
+            ]);
+        };
         $f_detalleServicio = function (\Sabre\Xml\Reader $reader) use ($xmlns) {
             return \Sabre\Xml\Deserializer\repeatingElements(
                 $reader,
@@ -1095,6 +1101,7 @@ class Comprobante
             $elementMap["{$xmlns}Codigo"] = $f_codigoParser;
         }
         if (stripos($xmlns, "v4.4") > 0) {
+            $elementMap["{$xmlns}ResumenFactura"] = $f_resumenFactura;
             $elementMap["{$xmlns}TotalDesgloseImpuesto"] = $f_repeatKeyValue;
             $elementMap["{$xmlns}MedioPago"] = $f_repeatKeyValue;
             $elementMap["{$xmlns}DatosImpuestoEspecifico"] = $f_keyValue;

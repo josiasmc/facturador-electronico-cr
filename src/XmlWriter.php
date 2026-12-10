@@ -4,7 +4,7 @@
  * Clase para serializar los comprobantes
  *
  * @package   Contica\Facturacion
- * @author    Josias Martin <josias@solucionesinduso.com>
+ * @author    Josias Martin <josias@induso.cr>
  * @copyright 2026 Josias Martin
  * @license   https://opensource.org/licenses/MIT MIT
  * @link      https://github.com/josiasmc/facturador-electronico-cr

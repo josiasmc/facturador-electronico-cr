@@ -4,7 +4,7 @@
  * Nueva Clase con las funciones para crear los archivos XML y firmarlos
  *
  * @package   Contica\Facturacion
- * @author    Josias Martin <josias@solucionesinduso.com>
+ * @author    Josias Martin <josias@induso.cr>
  * @copyright 2026 Josias Martin
  * @license   https://opensource.org/licenses/MIT MIT
  * @link      https://github.com/josiasmc/facturador-electronico-cr
@@ -62,9 +62,9 @@ class CreadorXML
      *
      * @param array $datos Los datos del comprobante a crear
      *
-     * @return string El XML firmado
+     * @return string | false El XML firmado
      */
-    public function crearXml($datos)
+    public function crearXml($datos): string | false
     {
         // Revisar el tipo de comprobante suministrado
         if (isset($datos["NumeroConsecutivoReceptor"])) {

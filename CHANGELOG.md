@@ -6,6 +6,12 @@ Actualizaciones deben seguir los principios en [Mantenga un CHANGELOG](https://k
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-12-10
+
+### Fixed
+
+- Conservar todos los nodos repetidos de `MedioPago` y `TotalDesgloseImpuesto` al analizar el `ResumenFactura` de un XML 4.4.
+
 ## [4.0.1] - 2026-03-10
 
 ### Fixed

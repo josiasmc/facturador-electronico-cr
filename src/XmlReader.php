@@ -4,7 +4,7 @@
  * Clase para leer los comprobantes
  *
  * @package   Contica\Facturacion
- * @author    Josias Martin <josias@solucionesinduso.com>
+ * @author    Josias Martin <josias@induso.cr>
  * @copyright 2026 Josias Martin
  * @license   https://opensource.org/licenses/MIT MIT
  * @link      https://github.com/josiasmc/facturador-electronico-cr
@@ -49,8 +49,8 @@ class XmlReader extends Reader
                     $value = $reader->parseCurrentElement()["value"];
                     if (isset($values[$localName])) {
                         if (
-                            is_array($values[$localName]) &&
-                            array_key_exists(0, $values[$localName])
+                            \is_array($values[$localName]) &&
+                            \array_key_exists(0, $values[$localName])
                         ) {
                             $values[$localName][] = $value;
                         } else {
@@ -69,6 +69,48 @@ class XmlReader extends Reader
         } while ($reader->nodeType !== \XMLReader::END_ELEMENT);
 
         $reader->read();
+
+        return $values;
+    }
+
+    /**
+     * Lector para nodos key-value que pueden contener elementos repetidos
+     *
+     * A diferencia de \Sabre\Xml\Deserializer\keyValue, los elementos
+     * indicados en $repeated se devuelven siempre en un arreglo, sin
+     * importar cuantas veces aparezcan en el XML.
+     *
+     * @param Reader   $reader    The deserializer reader
+     * @param string   $namespace Root namespace
+     * @param string[] $repeated  Nombres locales de los elementos repetidos
+     *
+     * @return array
+     */
+    public static function keyValueRepeated(
+        Reader $reader,
+        string $namespace,
+        array $repeated = [],
+    ) {
+        $elements = $reader->parseInnerTree();
+
+        if (!\is_array($elements)) {
+            return [];
+        }
+
+        $prefix = "{" . $namespace . "}";
+        $values = [];
+
+        foreach ($elements as $element) {
+            $name = $element["name"];
+            if (\is_string($name) && str_starts_with($name, $prefix)) {
+                $name = substr($name, \strlen($prefix));
+            }
+            if (\in_array($name, $repeated, true)) {
+                $values[$name][] = $element["value"];
+            } else {
+                $values[$name] = $element["value"];
+            }
+        }
 
         return $values;
     }
